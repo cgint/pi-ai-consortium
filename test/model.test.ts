@@ -383,7 +383,7 @@ describe("callModelWithAuth", () => {
   it("forwards a strict output tool and returns Pi tool-call arguments", async () => {
     const { callModelWithAuth } = await import("../src/model.js");
     const modelRegistry = {
-      find: vi.fn().mockReturnValue({ provider: "test", id: "gemini-3.7-flash" }),
+      find: vi.fn().mockReturnValue({ provider: "test", id: "gemini-3.8-flash" }),
       getApiKeyAndHeaders: vi.fn().mockResolvedValue({ ok: true, apiKey: "key" }),
     };
     const tool = {
@@ -401,7 +401,7 @@ describe("callModelWithAuth", () => {
     } as any);
 
     const result = await callModelWithAuth(
-      "test", "gemini-3.7-flash", "", "", modelRegistry as any, undefined, 0, undefined, { tools: [tool] },
+      "test", "gemini-3.8-flash", "", "", modelRegistry as any, undefined, 0, undefined, { tools: [tool] },
     );
 
     expect(result.text).toBe("");

@@ -60,7 +60,7 @@ class C04RunnerTests(unittest.TestCase):
         self.assertEqual(command[command.index("--provider") + 1], "8081-twins")
         self.assertEqual(command[command.index("--model") + 1], "qwen36-27b-nvidia-nvfp4")
         self.assertEqual(command[command.index("--thinking") + 1], "off")
-        child = c04.build_child_env({"CONSORTIUM_MODEL": "google/gemini-3.5-flash"})
+        child = c04.build_child_env({"CONSORTIUM_MODEL": "google/gemini-3.8-flash"})
         self.assertEqual(child["CONSORTIUM_MODEL"], "8081-twins/qwen36-27b-nvidia-nvfp4")
 
     def test_review_timestamp_is_strictly_prospective(self) -> None:

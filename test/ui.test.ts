@@ -17,11 +17,11 @@ describe("formatVisibleMessage", () => {
     const result = makeResult({
       probes: [],
       synthesis: "NO_CONTRIBUTION",
-      errors: ["Extraction: Empty response from google/gemini-3.7-flash (stopReason=error, totalTokens=0)"],
+      errors: ["Extraction: Empty response from google/gemini-3.8-flash (stopReason=error, totalTokens=0)"],
     });
     const output = formatVisibleMessage(result);
     expect(output).toContain("⚠ Consortium deliberation — extraction failed, probes skipped");
-    expect(output).toContain("Empty response from google/gemini-3.7-flash");
+    expect(output).toContain("Empty response from google/gemini-3.8-flash");
     expect(output).not.toContain("0/0 probes contributed");
   });
 
@@ -130,10 +130,10 @@ describe("formatVisibleMessage", () => {
         { role: "clarifier", text: "WARN something to flag" },
       ],
       synthesis: "Synthesized result",
-      model: { provider: "google", modelId: "gemini-3.7-flash", reasoning: "medium", source: "CONSORTIUM_MODEL" },
+      model: { provider: "google", modelId: "gemini-3.8-flash", reasoning: "medium", source: "CONSORTIUM_MODEL" },
     });
     const output = formatVisibleMessage(result);
-    expect(output).toContain("◇ Consortium deliberation (by google/gemini-3.7-flash:medium) — 1/2 probes contributed");
+    expect(output).toContain("◇ Consortium deliberation (by google/gemini-3.8-flash:medium) — 1/2 probes contributed");
   });
 
   it("omits model label when model is not set (backward compat)", () => {
@@ -153,9 +153,9 @@ describe("formatVisibleMessage", () => {
     const result = makeResult({
       skippedByGovernor: true,
       governorReason: "Routine status report",
-      model: { provider: "google", modelId: "gemini-3.7-flash", reasoning: "high", source: "ctx.model" },
+      model: { provider: "google", modelId: "gemini-3.8-flash", reasoning: "high", source: "ctx.model" },
     });
     const output = formatVisibleMessage(result);
-    expect(output).toContain("◇ Consortium deliberation (by google/gemini-3.7-flash:high) — skipped (Routine status report)");
+    expect(output).toContain("◇ Consortium deliberation (by google/gemini-3.8-flash:high) — skipped (Routine status report)");
   });
 });

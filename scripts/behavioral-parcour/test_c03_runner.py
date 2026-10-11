@@ -32,7 +32,7 @@ class C03RunnerTests(unittest.TestCase):
         self.assertEqual(command[command.index("--thinking") + 1], "off")
 
     def test_child_environment_overrides_ambient_external_model(self) -> None:
-        child = c03.build_child_env({"CONSORTIUM_MODEL": "google/gemini-3.5-flash", "KEEP": "yes"})
+        child = c03.build_child_env({"CONSORTIUM_MODEL": "google/gemini-3.8-flash", "KEEP": "yes"})
         self.assertEqual(child["CONSORTIUM_MODEL"], "8081-twins/qwen36-27b-nvidia-nvfp4")
         self.assertEqual(child["KEEP"], "yes")
         self.assertEqual(child["PI_SKIP_VERSION_CHECK"], "1")

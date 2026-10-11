@@ -590,7 +590,7 @@ describe("ConsortiumCore", () => {
 
     const callFn: ModelCallFn = async (modelKey) => {
       if (modelKey === "extraction") {
-        throw new Error("Empty response from google/gemini-3.7-flash");
+        throw new Error("Empty response from google/gemini-3.8-flash");
       }
       probeExecuted = true;
       return "WARN Probe output";
@@ -603,7 +603,7 @@ describe("ConsortiumCore", () => {
     expect(result.probes).toEqual([]);
     expect(result.synthesis).toBe("NO_CONTRIBUTION");
     expect(result.extractedContext).toBeUndefined();
-    expect(result.errors?.some((e) => e.startsWith("Extraction:") && e.includes("Empty response from google/gemini-3.7-flash"))).toBe(true);
+    expect(result.errors?.some((e) => e.startsWith("Extraction:") && e.includes("Empty response from google/gemini-3.8-flash"))).toBe(true);
     expect(probeExecuted).toBe(false);
   });
 

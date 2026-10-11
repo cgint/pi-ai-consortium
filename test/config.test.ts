@@ -49,9 +49,9 @@ describe("src/config.ts", () => {
 
   describe("parseModelRef", () => {
     it("parses valid provider/model", () => {
-      expect(parseModelRef("google/gemini-3.6-flash")).toEqual({
+      expect(parseModelRef("google/gemini-3.8-flash")).toEqual({
         provider: "google",
-        modelId: "gemini-3.6-flash",
+        modelId: "gemini-3.8-flash",
       });
     });
 
@@ -83,13 +83,13 @@ describe("src/config.ts", () => {
     });
 
     it("returns undefined for no slash at all", () => {
-      expect(parseModelRef("gemini-3.6-flash")).toBeUndefined();
+      expect(parseModelRef("gemini-3.8-flash")).toBeUndefined();
     });
 
     it("trims whitespace from input", () => {
-      expect(parseModelRef("  google/gemini-3.6-flash  ")).toEqual({
+      expect(parseModelRef("  google/gemini-3.8-flash  ")).toEqual({
         provider: "google",
-        modelId: "gemini-3.6-flash",
+        modelId: "gemini-3.8-flash",
       });
     });
   });

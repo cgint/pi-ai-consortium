@@ -2,7 +2,7 @@
 # Run one real, production-path Consortium extraction against a minimal prompt.
 #
 # Usage:
-#   CONSORTIUM_MODEL=google/gemini-3.7-flash CONSORTIUM_REASONING=low ./scripts/manual-extraction-smoke.sh
+#   CONSORTIUM_MODEL=google/gemini-3.8-flash CONSORTIUM_REASONING=low ./scripts/manual-extraction-smoke.sh
 #
 # The script intentionally does not participate in `npm test`: it invokes the
 # configured external model, incurs provider usage, and records its evidence in
@@ -10,7 +10,7 @@
 set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-model_ref="${CONSORTIUM_MODEL:-google/gemini-3.7-flash}"
+model_ref="${CONSORTIUM_MODEL:-google/gemini-3.8-flash}"
 reasoning_level="${CONSORTIUM_REASONING:-low}"
 run_dir="$(mktemp -d "${TMPDIR:-/tmp}/pi-ai-consortium-extraction-smoke.XXXXXX")"
 stdout_log="$run_dir/pi-output.log"
